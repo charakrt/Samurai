@@ -1,23 +1,23 @@
 import 'Samurai.dart';
 
-// Battle logic: who hits whom and how hard.
+// battle logic: who hits whom and how hard
 class Tool {
-  // Randomness changes only the intensity of an attack, never the rules
-  // of the weapons, the defense or the life:
-  // - full attack: (attack + weapon) × random factor 0.90–1.10
-  // - weak attack: (attack + weapon) × random factor 0.50–0.80
+  // randomness changes only how strong an attack is,
+  // not the rules of the weapons, the defense or the life:
+  // - full attack: (attack + weapon) x 0.90 to 1.10
+  // - weak attack: (attack + weapon) x 0.50 to 0.80
   static const double fullMin = 0.90;
   static const double fullMax = 1.10;
   static const double weakMin = 0.50;
   static const double weakMax = 0.80;
 
-  // A warrior with less life than this can only make weak attacks
+  // below this life a samurai can only make weak attacks
   static const double woundedLife = 30.0;
 
   static void attack(Samurai striker, Samurai defender, {bool weak = false}) {
     print('\n${striker.getName()} → ${defender.getName()}');
 
-    // A dead samurai cannot act, and a dead samurai cannot be attacked again
+    // a dead samurai cannot attack or be attacked
     if (!striker.isAlive()) {
       print('${striker.getName()} has fallen and cannot fight anymore.');
       return;
@@ -52,7 +52,7 @@ class Tool {
     );
   }
 
-  // checkState() and printState() for every warrior involved in a step
+  // checkState() and printState() for every samurai in a step
   static void report(List<Samurai> involved) {
     print('\nInvolved warriors:');
     for (Samurai samurai in involved) {

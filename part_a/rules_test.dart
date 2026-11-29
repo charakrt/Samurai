@@ -1,5 +1,5 @@
-// Checks for the battle rules.
-// Run with: dart run rules_test.dart
+// checks for the battle rules
+// run with: dart run rules_test.dart
 import 'MilitarySamurai.dart';
 import 'Ronin.dart';
 import 'Samurai.dart';

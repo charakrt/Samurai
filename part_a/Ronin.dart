@@ -6,7 +6,7 @@ class Ronin extends Samurai {
   @override
   samuraiType getType() => samuraiType.ronin;
 
-  // A2 — ronin attack = hitPower + 5.0 + hitPower / 4.0
+  // A2 - attack = hitPower + 5.0 + hitPower / 4.0
   @override
   double attack() {
     print('${getName()} shouts: My blade speaks for me! Haaaaiiii!');

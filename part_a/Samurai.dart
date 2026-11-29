@@ -1,19 +1,19 @@
 import 'dart:math';
 
-// A1 — the four weapons
+// A1 - the four weapons
 enum weapons { katana, yumi, naginata, wakizashi }
 
-// A1 — the two kinds of samurai
+// A1 - the two kinds of samurai
 enum samuraiType { military, ronin }
 
-// A1 — limits given in the brief
+// A1 - limits from the brief
 const double minHitPower = 10.0;
 const double maxHitPower = 20.0;
 const double minLife = 35.0; // lowest starting life
 const double maxLife = 100.0;
 
-// One shared Random for the whole program.
-// main() can replace it with Random(seed) to replay exactly the same battle.
+// one Random for the whole program
+// main() can set Random(seed) to play the same battle again
 Random dice = Random();
 
 abstract class Samurai {
@@ -25,8 +25,8 @@ abstract class Samurai {
   double? _hitPower;
   double? _life;
 
-  // A2 — Named Constructor: a samurai with a name and random values
-  // inside the allowed limits
+  // A2 - Named Constructor: name and random values
+  // inside the limits
   Samurai.recruit(String name) {
     _name = name;
     _weaponType = weapons.values[dice.nextInt(weapons.values.length)];
@@ -34,7 +34,7 @@ abstract class Samurai {
     _hasHorse = dice.nextBool();
     _hasArmor = dice.nextBool();
 
-    // min + random * (max - min) gives a value from min up to max
+    // min + random * (max - min) gives a value from min to max
     _hitPower = minHitPower + dice.nextDouble() * (maxHitPower - minHitPower);
     _life = minLife + dice.nextDouble() * (maxLife - minLife);
   }
@@ -60,12 +60,12 @@ abstract class Samurai {
     _hasArmor = hasArmor;
   }
 
-  // hitPower always stays between 10.0 and 20.0
+  // hitPower stays between 10.0 and 20.0
   void setHitPower(double hitPower) {
     _hitPower = hitPower.clamp(minHitPower, maxHitPower).toDouble();
   }
 
-  // life can never be negative or above 100.0
+  // life stays between 0 and 100.0
   void setLife(double life) {
     _life = life.clamp(0.0, maxLife).toDouble();
   }
@@ -88,7 +88,7 @@ abstract class Samurai {
 
   // Methods
 
-  // How many points the armor and the horse absorb
+  // points that the armor and the horse absorb
   double getProtection() {
     if (_hasArmor == true && _hasHorse == true) {
       return 15.0;
@@ -100,7 +100,7 @@ abstract class Samurai {
     return 0.0;
   }
 
-  // A2 — returns the damage left after armor/horse protection, never negative
+  // A2 - damage left after armor/horse, never below 0
   double defend(double incomingDamage) {
     double damage = incomingDamage - getProtection();
 
@@ -110,7 +110,7 @@ abstract class Samurai {
     return damage;
   }
 
-  // A2 — weapon base power, ×1.8 when holding two of the same weapon
+  // A2 - weapon power, x1.8 with two of the same weapon
   double getWeaponPower() {
     double weaponPower = 0;
 
@@ -131,8 +131,8 @@ abstract class Samurai {
     return weaponPower;
   }
 
-  // A2 — a dead samurai stays at life 0 and cannot act again
-  // (Tool.attack() checks isAlive() before every attack)
+  // A2 - a dead samurai stays at life 0
+  // (Tool.attack() checks isAlive() first)
   void checkState() {
     if ((_life ?? 0) <= 0.0) {
       _life = 0;
@@ -142,7 +142,7 @@ abstract class Samurai {
     }
   }
 
-  // A2 — prints all the attributes of the samurai
+  // A2 - prints all the attributes
   void printState() {
     String weapon = '${getWeaponType()}${_doubleWeapon == true ? ' ×2' : ''}';
     String horse = _hasHorse == true ? 'YES' : 'NO';

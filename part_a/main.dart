@@ -11,16 +11,16 @@ void step(String title) {
 }
 
 void main(List<String> args) {
-  // Optional seed: `dart run main.dart 42` replays exactly the same battle
+  // optional seed: `dart run main.dart 42` plays the same battle again
   if (args.isNotEmpty && int.tryParse(args[0]) != null) {
     dice = Random(int.parse(args[0]));
   }
 
-  // A3 — the five warriors, set up according to the story.
-  // Values not given in the story are chosen inside the limits
-  // and match the description.
+  // A3 - the five warriors of the story
+  // values the story does not give are chosen inside the limits
+  // to match the description
 
-  // Famous military warrior: on foot, intact armor, two katana, unhurt
+  // famous military warrior: on foot, armor, two katana, unhurt
   MilitarySamurai akechi = MilitarySamurai.recruit('Akechi Mitsuhide');
   akechi.setWeaponType(weapons.katana);
   akechi.setDoubleWeapon(true);
@@ -29,7 +29,7 @@ void main(List<String> args) {
   akechi.setHitPower(18.0);
   akechi.setLife(100.0);
 
-  // Seriously injured, on his horse, useless armor, only the yumi left
+  // badly injured, on his horse, broken armor, only the yumi left
   MilitarySamurai date = MilitarySamurai.recruit('Date Masamune');
   date.setWeaponType(weapons.yumi);
   date.setDoubleWeapon(false);
@@ -38,7 +38,7 @@ void main(List<String> args) {
   date.setHitPower(14.0);
   date.setLife(40.0);
 
-  // Tough and unhurt, excellent with the naginata, armor but no horse
+  // tough and unhurt, great with the naginata, armor, no horse
   MilitarySamurai hattori = MilitarySamurai.recruit('Hattori Hanzō');
   hattori.setWeaponType(weapons.naginata);
   hattori.setDoubleWeapon(false);
@@ -47,8 +47,8 @@ void main(List<String> args) {
   hattori.setHitPower(19.0);
   hattori.setLife(100.0);
 
-  // The younger ronin brother: on horseback, unhurt, two wakizashi
-  // sticking out of his armor
+  // the younger ronin brother: on horse, unhurt, two wakizashi
+  // coming out of his armor
   Ronin oda = Ronin.recruit('Oda Nobunaga');
   oda.setWeaponType(weapons.wakizashi);
   oda.setDoubleWeapon(true);
@@ -57,7 +57,7 @@ void main(List<String> args) {
   oda.setHitPower(17.0);
   oda.setLife(100.0);
 
-  // The abler brother: dismounts, one katana, heavy armor like new, unhurt
+  // the better brother: gets off his horse, one katana, new armor, unhurt
   Ronin takeda = Ronin.recruit('Takeda Nobunaga');
   takeda.setWeaponType(weapons.katana);
   takeda.setDoubleWeapon(false);
@@ -92,54 +92,54 @@ void main(List<String> args) {
     '\nThe opponents stood there for a moment in time.. in silence.. the shearing wind was all you could hear. Then the first squeak of a katana... everything that followed happened in a flash!',
   );
 
-  // A4 — the fixed order of the battle
+  // A4 - the fixed order of the battle
 
-  // Step 1 — Takeda attacks Akechi and Date almost at the same time,
-  // with full power. Neither of them has time to react.
+  // Step 1 - Takeda attacks Akechi and Date almost at the same time,
+  // full power, they have no time to react
   step('Step 1 — Takeda charges at both opponents.');
   Tool.attack(takeda, akechi);
   Tool.attack(takeda, date);
   Tool.report([takeda, akechi, date]);
 
-  // Step 2 — Oda attacks Hattori with full power
+  // Step 2 - Oda attacks Hattori, full power
   step('Step 2 — Oda attacks Hattori.');
   Tool.attack(oda, hattori);
   Tool.report([oda, hattori]);
 
-  // Step 3 — Hattori strikes back at Oda with full power
+  // Step 3 - Hattori hits back at Oda, full power
   step('Step 3 — Hattori strikes back at Oda.');
   Tool.attack(hattori, oda);
   Tool.report([hattori, oda]);
 
-  // Step 4 — the injured Date shoots a weak arrow at Takeda
+  // Step 4 - the injured Date shoots a weak arrow at Takeda
   step('Step 4 — The injured Date shoots a weak arrow at Takeda.');
   Tool.attack(date, takeda, weak: true);
   Tool.report([date, takeda]);
 
-  // Step 5 — Akechi attacks Takeda with full power
+  // Step 5 - Akechi attacks Takeda, full power
   step('Step 5 — Akechi attacks Takeda.');
   Tool.attack(akechi, takeda);
   Tool.report([akechi, takeda]);
 
-  // Step 6 — to protect his brother, Takeda attacks Hattori
-  // and lands two hits in a row with full power
+  // Step 6 - to protect his brother, Takeda attacks Hattori
+  // and hits him twice, full power
   step('Step 6 — Takeda protects his brother and strikes Hattori twice.');
   Tool.attack(takeda, hattori);
   Tool.attack(takeda, hattori);
   Tool.report([takeda, hattori]);
 
-  // Step 7 — the wounded Oda attacks Akechi weakly
+  // Step 7 - the wounded Oda attacks Akechi weakly
   step('Step 7 — The wounded Oda attacks Akechi weakly.');
   Tool.attack(oda, akechi, weak: true);
   Tool.report([oda, akechi]);
 
-  // Step 8 onwards — my own events.
-  // The battle breaks into open duels. In every round, each living warrior,
-  // in the order they entered the battlefield, strikes the living opponent
-  // with the lowest life (the one who looks closest to falling).
-  // A warrior whose life is below 30.0 is wounded and can only make
-  // weak attacks. The battle ends when one team has no living warrior.
-  // Safety limit: at most 50 rounds, so the loop always ends.
+  // Step 8 and after - my own events
+  // open duels: in every round each living samurai,
+  // in the order they came in, attacks the living opponent
+  // with the lowest life (the one closest to falling)
+  // below 30.0 life a samurai is wounded and only makes
+  // weak attacks, the battle ends when a team has no one alive
+  // limit: 50 rounds, so the loop always ends
   const int maxRounds = 50;
   List<Samurai> battleOrder = [akechi, date, hattori, oda, takeda];
   int round = 0;
@@ -163,7 +163,7 @@ void main(List<String> args) {
         break;
       }
 
-      // the opponent with the lowest life comes first
+      // the opponent with the lowest life first
       targets.sort((a, b) => a.getLife()!.compareTo(b.getLife()!));
       Samurai target = targets.first;
 

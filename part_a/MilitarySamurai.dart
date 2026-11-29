@@ -6,7 +6,7 @@ class MilitarySamurai extends Samurai {
   @override
   samuraiType getType() => samuraiType.military;
 
-  // A2 — military attack = hitPower + 10.0
+  // A2 - attack = hitPower + 10.0
   @override
   double attack() {
     print('${getName()} shouts: For the Shogun! Haaaaiiii!');
