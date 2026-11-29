@@ -6,7 +6,7 @@ import 'Tool.dart';
 import 'dart:io';
 import 'dart:math';
 
-// The five warriors of the story, set up as in Part A
+// The six warriors of the story, three in each team
 (List<Samurai>, List<Samurai>) createStoryTeams() {
   MilitarySamurai akechi = MilitarySamurai.recruit('Akechi Mitsuhide');
   akechi.setWeaponType(weapons.katana);
@@ -48,7 +48,15 @@ import 'dart:math';
   takeda.setHitPower(20.0);
   takeda.setLife(100.0);
 
-  return ([akechi, date, hattori], [oda, takeda]);
+  Ronin uesugi = Ronin.recruit('Uesugi Kenshin');
+  uesugi.setWeaponType(weapons.yumi);
+  uesugi.setDoubleWeapon(false);
+  uesugi.setHasArmor(false);
+  uesugi.setHasHorse(true);
+  uesugi.setHitPower(16.0);
+  uesugi.setLife(100.0);
+
+  return ([akechi, date, hattori], [oda, takeda, uesugi]);
 }
 
 void narration(List<Samurai> militaryTeam, List<Samurai> roninTeam) {
