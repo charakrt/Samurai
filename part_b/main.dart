@@ -6,7 +6,7 @@ import 'Tool.dart';
 import 'dart:io';
 import 'dart:math';
 
-// The six warriors of the story, three in each team
+// the six warriors of the story, three in each team
 (List<Samurai>, List<Samurai>) createStoryTeams() {
   MilitarySamurai akechi = MilitarySamurai.recruit('Akechi Mitsuhide');
   akechi.setWeaponType(weapons.katana);
@@ -78,26 +78,26 @@ void narration(List<Samurai> militaryTeam, List<Samurai> roninTeam) {
 }
 
 void main(List<String> args) {
-  // Optional seed: `dart run main.dart 42` replays exactly the same battle
+  // optional seed: `dart run main.dart 42` plays the same battle again
   if (args.isNotEmpty && int.tryParse(args[0]) != null) {
     dice = Random(int.parse(args[0]));
   }
 
   var (militaryTeam, roninTeam) = createStoryTeams();
 
-  // B2 — the user adds new samurai to both teams
+  // B2 - the user adds new samurai to both teams
   Tool.recruitNewSamurai(militaryTeam, roninTeam);
 
   narration(militaryTeam, roninTeam);
 
-  // B3 — the automated battle.
-  // The teams take turns. Each round a random living attacker from one team
-  // strikes a random living defender from the other team.
-  // The battle goes on while both teams have at least one living member.
-  // Safety limit: at most 200 rounds, so the loop always ends.
+  // B3 - the automated battle
+  // the teams take turns, each round a random living samurai
+  // from one team attacks a random living samurai of the other team
+  // it goes on while both teams have someone alive
+  // limit: 200 rounds, so the loop always ends
   const int maxRounds = 200;
   int round = 0;
-  bool militaryTurn = dice.nextBool(); // which team strikes first
+  bool militaryTurn = dice.nextBool(); // which team starts
 
   print(Message.title());
 
@@ -117,7 +117,7 @@ void main(List<String> args) {
 
     militaryTurn = !militaryTurn;
 
-    // B4 — the user presses ENTER to continue the story
+    // B4 - the user presses ENTER to continue
     stdout.write(Message.pressEnter());
     stdin.readLineSync();
   }

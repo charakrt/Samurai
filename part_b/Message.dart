@@ -1,8 +1,8 @@
 import 'Samurai.dart';
 
-// B4 — all the storytelling of the program.
-// Message only produces text: it never calculates damage.
-// The Samurai classes and Tool handle the rules.
+// B4 - all the story text of the program
+// Message only makes text, it does not calculate damage
+// the rules are in the Samurai classes and in Tool
 class Message {
   static const List<String> _entrances = [
     '"{name} steps onto the battlefield..."',

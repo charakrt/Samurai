@@ -6,21 +6,21 @@ class Ronin extends Samurai {
   @override
   samuraiType getType() => samuraiType.ronin;
 
-  // A2 — ronin attack = hitPower + 5.0 + hitPower / 4.0
+  // A2 - attack = hitPower + 5.0 + hitPower / 4.0
   @override
   double attack() {
     print('${getName()} shouts: My blade speaks for me! Haaaaiiii!');
     return getHitPower()! + 5.0 + (getHitPower()! / 4.0);
   }
 
-  // B1 — a wild, unpredictable critical hit: damage × 1.5–2.5
+  // B1 - critical hit: damage x 1.5 to 2.5
   @override
   double criticalHit(double incomingDamage) {
     double multiplier = 1.5 + dice.nextDouble() * (2.5 - 1.5);
     return incomingDamage * multiplier;
   }
 
-  // B1 — ronin fight light and fast: 15% chance to avoid an attack completely
+  // B1 - agility: 15% chance to avoid the attack
   @override
   bool agility() {
     int agilityPercentage = dice.nextInt(100) + 1; // 1-100

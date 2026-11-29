@@ -1,5 +1,5 @@
-// Checks for the Part B rules (critical hit, agility, end of the battle).
-// Run with: dart run rules_test.dart
+// checks for the Part B rules
+// run with: dart run rules_test.dart
 import 'MilitarySamurai.dart';
 import 'Ronin.dart';
 import 'Samurai.dart';
@@ -22,7 +22,7 @@ void main() {
   MilitarySamurai military = MilitarySamurai.recruit('Military');
   Ronin ronin = Ronin.recruit('Ronin');
 
-  // Critical hit stays inside its documented range
+  // critical hit stays inside its range
   bool militaryOk = true;
   bool roninOk = true;
   for (int i = 0; i < 1000; i++) {
@@ -34,7 +34,7 @@ void main() {
   check(militaryOk, 'military critical hit is ×1.5–2.0');
   check(roninOk, 'ronin critical hit is ×1.5–2.5');
 
-  // Agility: ronin dodge more often than military samurai
+  // agility: ronin dodge more than military samurai
   int militaryDodges = 0;
   int roninDodges = 0;
   for (int i = 0; i < 10000; i++) {
@@ -50,7 +50,7 @@ void main() {
     'ronin dodge about 15% ($roninDodges / 10000)',
   );
 
-  // Only living samurai can be picked
+  // only living samurai are picked
   MilitarySamurai a = MilitarySamurai.recruit('A');
   MilitarySamurai b = MilitarySamurai.recruit('B');
   a.setLife(0.0);

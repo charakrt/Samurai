@@ -4,26 +4,26 @@ import 'Ronin.dart';
 import 'Samurai.dart';
 import 'dart:io';
 
-// Battle logic and keyboard input. All the story text comes from Message.
+// battle logic and keyboard input, the story text comes from Message
 class Tool {
-  // Randomness changes only the intensity of an attack, never the rules
-  // of the weapons, the defense or the life:
-  // - full attack: (attack + weapon) × random factor 0.90–1.10
-  // - weak attack: (attack + weapon) × random factor 0.50–0.80
+  // randomness changes only how strong an attack is,
+  // not the rules of the weapons, the defense or the life:
+  // - full attack: (attack + weapon) x 0.90 to 1.10
+  // - weak attack: (attack + weapon) x 0.50 to 0.80
   static const double fullMin = 0.90;
   static const double fullMax = 1.10;
   static const double weakMin = 0.50;
   static const double weakMax = 0.80;
 
-  // A warrior with less life than this can only make weak attacks
+  // below this life a samurai can only make weak attacks
   static const double woundedLife = 30.0;
 
-  // B1 — 5% chance for any attack to become a critical hit
+  // B1 - 5% chance for a critical hit
   static const int criticalHitChance = 5;
 
-  // B3 — one attack, in this documented order:
-  // 1. weapon and intensity, 2. critical hit, 3. agility (dodge),
-  // 4. armor/horse defense, 5. life update, 6. checkState and new stats
+  // B3 - one attack, step by step:
+  // 1. weapon and intensity, 2. critical hit, 3. agility,
+  // 4. armor/horse, 5. new life, 6. checkState and stats
   static void attack(Samurai striker, Samurai defender, int round) {
     print('\nRound $round: ${striker.getName()} → ${defender.getName()}');
 
@@ -51,7 +51,7 @@ class Tool {
       print(Message.criticalHit(striker.getName()!));
     }
 
-    // 3. Agility: a dodged attack causes no damage
+    // 3. Agility: a dodged attack does no damage
     bool dodged = defender.agility();
     double damage;
     if (dodged) {
@@ -71,7 +71,7 @@ class Tool {
       }
     }
 
-    // 5. Life update (setLife never lets life go below 0)
+    // 5. New life (setLife does not go below 0)
     double lifeBefore = defender.getLife()!;
     defender.setLife(lifeBefore - damage);
 
@@ -98,7 +98,7 @@ class Tool {
     return alive(team).isEmpty;
   }
 
-  // B3 — a random living samurai from a team
+  // B3 - a random living samurai of a team
   static Samurai pickRandom(List<Samurai> team) {
     List<Samurai> living = alive(team);
     return living[dice.nextInt(living.length)];
@@ -115,7 +115,7 @@ class Tool {
     return input.trim();
   }
 
-  // Asks again until the user types a whole number from min to max
+  // asks again until the number is between min and max
   static int readNumber(String question, int min, int max) {
     while (true) {
       stdout.write(question);
@@ -128,7 +128,7 @@ class Tool {
     }
   }
 
-  // Asks again until the name is not empty and not already taken
+  // asks again until the name is not empty and not taken
   static String readName(Set<String> usedNames) {
     while (true) {
       stdout.write('\nType the name of the new samurai: ');
@@ -144,9 +144,9 @@ class Tool {
     }
   }
 
-  // B2 — the user adds 1 to 3 new samurai to each team.
-  // Name, team and weapon come from the keyboard; the rest is random
-  // inside the allowed limits (see Samurai.recruit).
+  // B2 - the user adds 1 to 3 new samurai to each team
+  // name, team and weapon from the keyboard, the rest is random
+  // inside the limits (see Samurai.recruit)
   static void recruitNewSamurai(
     List<Samurai> militaryTeam,
     List<Samurai> roninTeam,
